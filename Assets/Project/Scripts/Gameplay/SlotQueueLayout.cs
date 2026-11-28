@@ -17,6 +17,8 @@ namespace FoodHunt
     {
         public int color;
         public int count;
+        [Tooltip("Box status from the source level. Zero is a standard box.")]
+        public int specialStatus;
     }
 
     [DisallowMultipleComponent]

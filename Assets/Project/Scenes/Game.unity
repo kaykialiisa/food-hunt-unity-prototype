@@ -1416,6 +1416,26 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: bf08c2a9a53a95f40b1f0cb189ccfa4b, type: 2}
   - id: 15
     material: {fileID: 2100000, guid: 1a016962fafe2f8468754592d0422e52, type: 2}
+  - id: 2
+    material: {fileID: 2100000, guid: 0e8ba007d2600514ea7ec8d8ed770060, type: 2}
+  - id: 3
+    material: {fileID: 2100000, guid: 3c11edc375e140d48bd85bdfca22eb17, type: 2}
+  - id: 4
+    material: {fileID: 2100000, guid: d6885ea7f34a98841b4b571ad5ad3b6a, type: 2}
+  - id: 5
+    material: {fileID: 2100000, guid: 9204ae77b625662448b033c2316c11f0, type: 2}
+  - id: 6
+    material: {fileID: 2100000, guid: 87077d6d4dcb1924c9ece9405fba4bed, type: 2}
+  - id: 9
+    material: {fileID: 2100000, guid: e7c4e88ee979b4c46ac7a73f335a758d, type: 2}
+  - id: 10
+    material: {fileID: 2100000, guid: 917f641e99846284ba377fee77d25268, type: 2}
+  - id: 11
+    material: {fileID: 2100000, guid: 00e8cbfcc642f7e48b2285a3002765d7, type: 2}
+  - id: 12
+    material: {fileID: 2100000, guid: 60c72cbd8747210419f3ccd43cbb370f, type: 2}
+  - id: 13
+    material: {fileID: 2100000, guid: ab16baec8b00c7d4496b35b12948e932, type: 2}
   boardCamera: {fileID: 330585548}
   slotQueueLayout: {fileID: 2052613533}
   antColony: {fileID: 426616118}

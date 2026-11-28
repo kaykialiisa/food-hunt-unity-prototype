@@ -14,3 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoodHunt.LevelProgress
   levels:
   - {fileID: 11400000, guid: 2b5fbe45149b62f4f81d91b80deec992, type: 2}
+  - {fileID: 11400000, guid: f40a95c6ee0113c479f395f4ca5c342b, type: 2}
+  - {fileID: 11400000, guid: 2182df3f82c30154082bd3e135a2b061, type: 2}
+  - {fileID: 11400000, guid: 36f01045bd8093943817e145376af300, type: 2}
+  - {fileID: 11400000, guid: 39bfe06afb2116043b4780175b19fe03, type: 2}
+  - {fileID: 11400000, guid: 936218278f2c4d84492aa32cc5e58ba7, type: 2}
+  - {fileID: 11400000, guid: b3f49ff957495474ba18671fb5b384a5, type: 2}
+  - {fileID: 11400000, guid: b2a959a5d6d075e4aacbdbd033de9683, type: 2}
+  - {fileID: 11400000, guid: 2a22e4665fee0f343908012e4030c9db, type: 2}
+  - {fileID: 11400000, guid: d0c772ca0f35765419ffaa7a5babbc8a, type: 2}
