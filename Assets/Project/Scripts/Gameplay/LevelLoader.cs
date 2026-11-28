@@ -13,22 +13,14 @@ namespace FoodHunt
         private HarvestBoard harvestBoard;
 
         [Serializable]
-        private sealed class LevelData
-        {
-            public int width;
-            public int height;
-            public int[] cells;
-            public QueueColumn[] queues;
-        }
-
-        [Serializable]
         private struct PaletteEntry
         {
             public int id;
             public Material material;
         }
 
-        [SerializeField] private TextAsset levelFile;
+        [SerializeField] private LevelProgress progress;
+        private int loadedLevel;
         [SerializeField] private MeshRenderer voxelModel;
         [SerializeField] private MeshRenderer boardModel;
         [SerializeField] private Transform voxels;
@@ -45,22 +37,14 @@ namespace FoodHunt
 
         private void Start()
         {
-            if (!levelFile || !voxelModel || !boardModel || !voxels || !boardCamera)
+            if (!progress || progress.LevelCount == 0 || !voxelModel || !boardModel || !voxels || !boardCamera)
             {
-                Debug.LogError("Assign the level file, scene board, voxel model, voxel parent and camera before loading.", this);
+                Debug.LogError("Assign level progress with at least one level, the board, voxel model, voxel parent and camera.", this);
                 return;
             }
 
-            LevelData level;
-            try
-            {
-                level = JsonUtility.FromJson<LevelData>(levelFile.text);
-            }
-            catch (ArgumentException exception)
-            {
-                Debug.LogError($"Invalid level JSON: {exception.Message}", this);
-                return;
-            }
+            loadedLevel = progress.Reload();
+            var level = progress[loadedLevel];
 
             if (level == null || level.width <= 0 || level.height <= 0 ||
                 level.cells == null || level.cells.LongLength != (long)level.width * level.height)
@@ -137,7 +121,11 @@ namespace FoodHunt
             if (harvestBoard == null || State != LevelState.Playing) return;
 
             if (harvestBoard.RemainingPixels == 0)
+            {
                 State = LevelState.Won;
+                if (loadedLevel < progress.LevelCount && progress[loadedLevel + 1])
+                    progress.Apply(loadedLevel + 1);
+            }
             else if (slotQueueLayout && slotQueueLayout.AllSlotsBlocked(harvestBoard.Revision))
                 State = LevelState.Lost;
             else

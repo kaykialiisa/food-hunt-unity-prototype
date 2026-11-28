@@ -1403,7 +1403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodHunt.LevelLoader
   resultLabel: {fileID: 344986784}
-  levelFile: {fileID: 4900000, guid: e2968daded4b3704fbe63fd7634a1e15, type: 3}
+  progress: {fileID: 11400000, guid: 07e5fb296d2592942b3b8b4cbef4ecbe, type: 2}
   voxelModel: {fileID: -7511558181221131132, guid: 98c9976e0f23b3b458a5d8c1b9a36a7c, type: 3}
   boardModel: {fileID: 1740736185}
   voxels: {fileID: 1566764939}
