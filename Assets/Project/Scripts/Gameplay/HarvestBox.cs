@@ -12,6 +12,8 @@ namespace FoodHunt
         internal int BlockedAtRevision { get; set; } = -1;
         private TextMesh counter;
         private Transform lid;
+        private static readonly Color32 ActiveCounterColor = new Color32(53, 28, 16, 255);
+        private static readonly Color32 WaitingCounterColor = new Color32(84, 50, 32, 255);
 
         internal void Initialize(QueueBoxData data, Material material, TextMesh label, Transform hinge)
         {
@@ -20,6 +22,11 @@ namespace FoodHunt
             Remaining = data.count;
             counter = label;
             lid = hinge;
+        }
+
+        internal void HighlightCounter(bool highlighted)
+        {
+            counter.color = highlighted ? ActiveCounterColor : WaitingCounterColor;
         }
 
         internal void Open()

@@ -91,7 +91,9 @@ namespace FoodHunt
                     }
                     var label = AddCounter(box, boxes[row].count, font);
                     var lid = model.transform.Find("Box_Lid");
-                    box.gameObject.AddComponent<HarvestBox>().Initialize(boxes[row], palette[boxes[row].color], label, lid);
+                    var harvestBox = box.gameObject.AddComponent<HarvestBox>();
+                    harvestBox.Initialize(boxes[row], palette[boxes[row].color], label, lid);
+                    harvestBox.HighlightCounter(row == 0);
                     box.gameObject.SetActive(row < VisibleRows);
                 }
             }
@@ -140,7 +142,11 @@ namespace FoodHunt
             }
 
             if (column.childCount > 0)
-                column.GetChild(0).GetComponent<BoxCollider>().enabled = true;
+            {
+                var first = column.GetChild(0);
+                first.GetComponent<BoxCollider>().enabled = true;
+                first.GetComponent<HarvestBox>().HighlightCounter(true);
+            }
             colony.BeginHarvest(box.GetComponent<HarvestBox>());
         }
 
@@ -165,8 +171,7 @@ namespace FoodHunt
             label.font = font;
             label.fontStyle = FontStyle.Bold;
             label.fontSize = 64;
-            label.characterSize = 0.057f;
-            label.color = new Color32(45, 37, 40, 255);
+            label.characterSize = 0.061f;
             label.text = count.ToString();
             label.GetComponent<MeshRenderer>().sharedMaterial = font.material;
             return label;
