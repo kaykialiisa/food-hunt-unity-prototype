@@ -13,6 +13,7 @@ namespace FoodHunt
 
         private const int WorkersPerBox = 3;
         private const float Speed = 4.8f;
+        private const float NestEntryDuration = 0.34f;
         private readonly Stack<Transform> idle = new Stack<Transform>();
         private HarvestBoard board;
 
@@ -95,12 +96,36 @@ namespace FoodHunt
 
             var approach = Vector3.ProjectOnPlane(ant.position - nestPos, transform.up).normalized;
             yield return Walk(ant, nestPos + approach * 0.62f);
-            yield return Walk(ant, nestPos + approach * 0.24f);
-            yield return Walk(ant, nestPos - transform.up * 0.55f);
+            yield return EnterNest(ant, approach);
             Destroy(cargo.gameObject);
             ant.gameObject.SetActive(false);
             idle.Push(ant);
             box.Deliver();
+        }
+
+        private IEnumerator EnterNest(Transform ant, Vector3 approach)
+        {
+            Vector3 start = ant.position;
+            Vector3 top = nest.position + approach * 0.20f;
+            // Dip below the ground far enough to hide both the worker and its cargo.
+            Vector3 end = nest.position - nest.up * 1.65f;
+            Vector3 bottom = end + nest.up * 0.45f;
+            Vector3 side = Vector3.Cross(nest.up, -approach);
+            float elapsed = 0f;
+            while (elapsed < NestEntryDuration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / NestEntryDuration);
+                Vector3 a = Vector3.Lerp(start, top, t);
+                Vector3 b = Vector3.Lerp(top, bottom, t);
+                Vector3 c = Vector3.Lerp(bottom, end, t);
+                Vector3 left = Vector3.Lerp(a, b, t);
+                Vector3 right = Vector3.Lerp(b, c, t);
+                ant.position = Vector3.Lerp(left, right, t);
+                Vector3 tangent = right - left;
+                ant.rotation = Quaternion.LookRotation(tangent, Vector3.Cross(tangent, side));
+                yield return null;
+            }
         }
 
         private IEnumerator Walk(Transform ant, Vector3 destination)
